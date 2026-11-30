@@ -52,20 +52,24 @@ function pctUpdate {
     inID=$1
 
 # First check the ID_LIKE field
-    inLIKE=`/usr/sbin/pct exec $inID -- grep ID_LIKE /etc/os-release | cut -c9- | sed -e 's/\"//g' | sed -e 's/rhel //g'`
+    inLIKE=`/usr/sbin/pct exec $inID -- grep ID_LIKE /etc/os-release | cut -c9- | sed -e 's/\"//g' | sed -e 's/rhel//g' | sed -e 's/centos//g' | sed -e 's/ //g'`
 
 # If there is no content for ID_LIKE, check the ID field
     if [ "$inLIKE" = "" ]; then
         inLIKE=`/usr/sbin/pct exec $inID -- grep ID= /etc/os-release | grep -v _ID= | cut -c4- | sed -e '/\"//g'` 
     fi
 
+echo "OS: $inLIKE"
+echo "#-----------"
+
 # Run the OS specific update
     case $inLIKE in
        "debian" | "ubuntu" )
            pctDebian $inID ;;
-       "rhel" | "fedora" | "centos" | "ol" )
+       "rhel" | "fedora" | "centos" | "ol" | "rocky" )
            pctFedora $inID ;;
        "suse" )
+           echo 
            pctSuse $inID ;;
        "arch" )
            pctArch $inID ;;
@@ -78,9 +82,12 @@ function pctCheck {
 # Check to see if the LXC is running 
 
     inID=$1
+    echo "#-----------"
+    echo "LXC: $1"
 
     inStatus=`/usr/sbin/pct list | grep  $inID | cut -c12-18` 
     if [ "$inStatus" = "running" ]; then
+       echo "STATUS: Running"
        pctUpdate $inID
     fi
 }
