@@ -85,7 +85,7 @@ function pctCheck {
     echo "#-----------"
     echo "LXC:      $1"
 
-    inHostname=`/usr/bin/grep -i "hostname" /etc/pve/lxc/${inID}.conf | cut -c11- `
+    inHostname=`/usr/bin/grep -i "hostname" /etc/pve/lxc/${inID}.conf | cut -c11- | uniq `
     echo "HOSTNAME: $inHostname"
 
     inStatus=`/usr/sbin/pct list | grep  $inID | cut -c12-18`
