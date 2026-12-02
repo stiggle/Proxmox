@@ -79,16 +79,22 @@ echo "#-----------"
 }
 
 function pctCheck {
-# Check to see if the LXC is running 
+# Check to see if the LXC is running
 
     inID=$1
     echo "#-----------"
-    echo "LXC: $1"
+    echo "LXC:      $1"
 
-    inStatus=`/usr/sbin/pct list | grep  $inID | cut -c12-18` 
+    inHostname=`/usr/bin/grep -i "hostname" /etc/pve/lxc/${inID}.conf | cut -c11- `
+    echo "HOSTNAME: $inHostname"
+
+    inStatus=`/usr/sbin/pct list | grep  $inID | cut -c12-18`
     if [ "$inStatus" = "running" ]; then
        echo "STATUS: Running"
        pctUpdate $inID
+    else
+       echo "STATUS:   Off"
+       echo "#-----------"
     fi
 }
 
