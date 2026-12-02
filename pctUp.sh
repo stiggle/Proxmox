@@ -59,7 +59,7 @@ function pctUpdate {
         inLIKE=`/usr/sbin/pct exec $inID -- grep ID= /etc/os-release | grep -v _ID= | cut -c4- | sed -e '/\"//g'` 
     fi
 
-echo "OS: $inLIKE"
+echo "OS:     $inLIKE"
 echo "#-----------"
 
 # Run the OS specific update
@@ -90,7 +90,7 @@ function pctCheck {
 
     inStatus=`/usr/sbin/pct list | grep  $inID | cut -c12-18`
     if [ "$inStatus" = "running" ]; then
-       echo "STATUS: Running"
+       echo "STATUS:   Running"
        pctUpdate $inID
     else
        echo "STATUS:   Off"
