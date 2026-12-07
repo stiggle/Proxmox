@@ -98,11 +98,15 @@ function pctCheck {
     fi
 }
 
-dirList=`/usr/bin/ls -1 /etc/pve/lxc/ | /usr/bin/sed -e 's/\.conf$//'`
+function lxcUpdate {
+    dirList=`/usr/bin/ls -1 /etc/pve/lxc/ | /usr/bin/sed -e 's/\.conf$//'`
 
-for lxc in $dirList
-do
-   pctCheck $lxc
-done
+    for lxc in $dirList
+    do
+        pctCheck $lxc
+    done
+}
+
+lxcUpdate
 
 exit;
