@@ -9,7 +9,9 @@ function pveUpdate {
    echo "#--------------------#"
    echo "Host: $1"
    echo "#--------------------#"
-   /usr/bin/ssh root@$1 "/usr/bin/apt-get update; /usr/bin/apt-get -y dist-upgrade; /usr/bin/apt-get -y autoremove; /usr/local/bin/fix-nag.sh"
+   /usr/bin/ssh root@$1 "/usr/bin/apt update; /usr/bin/apt -y dist-upgrade; /usr/bin/apt -y autoremove"
+   /usr/bin/ssh root@$1 /usr/bin/sed -Ezi.backup "s/(Ext.Msg.show\(\{\s+title: gettext\('No valid sub)/void\(\{ \/\/\1/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js
+   /usr/bin/ssh root@$1 "/usr/bin/systemctl restart pveproxy.service"
 
 }
 
